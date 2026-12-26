@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#210e26">
+<title>FOUR FAME — Creative Digital Agency</title>
+<meta name="description" content="FOUR FAME is a creative digital agency working across influencer marketing, films, social media and technology.">
+<link rel="preload" href="cover.webp" as="image">
+<link rel="preload" href="clash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4 19 12 6.5 20Z" fill="currentColor"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#court" aria-label="Four Fame home"><canvas width="740" height="166"></canvas></a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+<a class="pill skip" href="#work">Skip intro <svg><use href="#arrow"/></svg></a>
+<button class="pill restart" type="button">Replay intro <svg><use href="#play"/></svg></button>
+<button class="menu" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section id="court" aria-label="The Celestial Court, interactive introduction" data-stage="opening">
+<div class="art" aria-hidden="true">
+<video id="film" playsinline muted preload="none" poster="cover.webp" src="film.mp4"></video>
+<video id="drift" class="loop" playsinline muted loop poster="cover.webp" preload="none" src="drift.mp4"></video>
+<video id="gaze" class="loop" playsinline muted loop preload="none" src="gaze.mp4"></video>
+<div class="dust"></div>
+</div>
+<div class="shade"></div>
+<div class="copy">
+<h1>Made for <em>fame.</em></h1>
+<p>Influencer marketing, films &amp; digital experiences</p>
+</div>
+<div class="moment"><h2>She sees <em>you.</em></h2></div>
+<div class="controls">
+<button class="advance"><span class="round"><svg><use href="#down"/></svg></span><span>Scroll to begin</span></button>
+<div class="transport">
+<span class="counter" aria-hidden="true">01</span>
+<span class="track"><i></i></span><span aria-hidden="true">03</span>
+<button class="round pause" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+</div>
+</div>
+<div id="portal" aria-hidden="true"><canvas class="logo" width="740" height="166"></canvas></div>
+<p class="status" aria-live="polite"></p>
+</section>
+<div class="agency">
+<section id="work" tabindex="-1">
+<div class="lead"><h2>Selected <em>work.</em></h2><span>FOUR FAME &nbsp; / &nbsp; Studio project</span></div>
+<button class="feature" aria-label="Play The Celestial Court full film"><img loading="lazy" src="project.webp" alt="The woman from the royal court holds out her phone">
+<span class="round"><svg><use href="#play"/></svg> Play film</span></button>
+<div class="caption"><h3>The Celestial Court</h3><span>Creative direction &nbsp; / &nbsp; AI film &nbsp; / &nbsp; Web experience</span></div>
+</section>
+<section id="services" tabindex="-1"><h2>What we <em>do.</em></h2>
+<div class="list">
+<details><summary>Influencer marketing</summary><p>We find creators whose audiences fit your brand, shape the brief, coordinate production and track campaign results.</p></details>
+<details><summary>Films &amp; reels</summary><p>We take brand films, short-form videos and AI-assisted ads from the first script to the final edit.</p></details>
+<details><summary>Websites &amp; apps</summary><p>We design and build websites, campaign landing pages and apps that turn interest into action.</p></details>
+<details><summary>Social media &amp; paid ads</summary><p>We plan content, manage social channels and test paid campaigns across audiences and formats.</p></details>
+</div>
+</section>
+<section id="about" tabindex="-1"><h2>About <em>us.</em></h2>
+<p>FOUR FAME is a creative digital agency. We bring creators, filmmakers, designers and developers together to tell one brand story across a feed, a film and a website.</p></section>
+<footer><a href="#court" aria-label="Four Fame home" class="brand"><canvas width="740" height="166"></canvas></a><button class="restart">Back to the court <svg><use href="#arrow"/></svg></button></footer>
+</div>
+</main>
+<dialog aria-label="The Celestial Court film"><button aria-label="Close film" class="round close"><svg><use href="#x"/></svg></button><video playsinline preload="none" controls src="film.mp4"></video></dialog>
+<script src="app.js"></script>
+</body></html>
