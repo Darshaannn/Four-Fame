@@ -345,12 +345,48 @@ const projects = [
 ];
 
 const conceptBrands = [
-  ['OFFDAY', 'Streetwear'],
-  ['SONAR', 'Audio'],
-  ['Tide House', 'Hospitality'],
-  ['Peel!', 'Beverages'],
-  ['RELAY', 'Sport'],
-  ['Common Grounds', 'Coffee']
+  {
+    slug: 'offday',
+    name: 'OFFDAY',
+    concept: true,
+    color: '#FF5B48',
+    svg: `<svg viewBox="0 0 180 40" aria-hidden="true"><text x="90" y="30" text-anchor="middle" font-family="'Clash Display',sans-serif" font-weight="700" font-size="30" letter-spacing="-0.04em" transform="skewX(-10)" fill="currentColor">OFFDAY</text></svg>`
+  },
+  {
+    slug: 'sonar',
+    name: 'SONAR',
+    concept: true,
+    color: '#833000',
+    svg: `<svg viewBox="0 0 180 40" aria-hidden="true"><circle cx="24" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="20" r="3" fill="currentColor"/><text x="106" y="28" text-anchor="middle" font-family="'Satoshi',sans-serif" font-weight="700" font-size="23" letter-spacing="0.18em" fill="currentColor">SONAR</text></svg>`
+  },
+  {
+    slug: 'tide-house',
+    name: 'Tide House',
+    concept: true,
+    color: '#216676',
+    svg: `<svg viewBox="0 0 190 40" aria-hidden="true"><text x="95" y="28" text-anchor="middle" font-family="'Instrument Serif',serif" font-style="italic" font-size="32" letter-spacing="-0.01em" fill="currentColor">Tide House</text></svg>`
+  },
+  {
+    slug: 'peel',
+    name: 'Peel!',
+    concept: true,
+    color: '#A43300',
+    svg: `<svg viewBox="0 0 150 40" aria-hidden="true"><text x="75" y="30" text-anchor="middle" font-family="'Instrument Serif',serif" font-style="italic" font-size="34" letter-spacing="-0.03em" transform="rotate(-4 75 20)" fill="currentColor">Peel!</text></svg>`
+  },
+  {
+    slug: 'relay',
+    name: 'RELAY',
+    concept: true,
+    color: '#122163',
+    svg: `<svg viewBox="0 0 170 40" aria-hidden="true"><path d="M12 28h18M16 14h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><text x="100" y="29" text-anchor="middle" font-family="'Clash Display',sans-serif" font-weight="600" font-size="26" letter-spacing="0.06em" transform="skewX(-12)" fill="currentColor">RELAY</text></svg>`
+  },
+  {
+    slug: 'common-grounds',
+    name: 'Common Grounds',
+    concept: true,
+    color: '#6F3E22',
+    svg: `<svg viewBox="0 0 210 44" aria-hidden="true"><text x="105" y="20" text-anchor="middle" font-family="'Instrument Serif',serif" font-size="21" letter-spacing="0.03em" fill="currentColor">Common</text><text x="105" y="39" text-anchor="middle" font-family="'Satoshi',sans-serif" font-weight="500" font-size="14" letter-spacing="0.16em" fill="currentColor">GROUNDS</text></svg>`
+  }
 ];
 
 const founders = [

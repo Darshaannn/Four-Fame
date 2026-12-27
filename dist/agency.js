@@ -24,28 +24,87 @@ function card(p, mode = '') {
 
 function home() {
   return `
-  <section data-theme="default" class="panel top">
-    <div class="headline"><h1>We break the <em>fourth wall.</em></h1>${tag('FOUR FAME · Creative, Media & Technology')}</div>
-    <p class="lead">FOUR FAME is a creative digital marketing, media and technology agency. We combine creator culture, short-form film, web engineering and paid social into campaigns people actually respond to.</p>
+  <section data-theme="light" class="panel top home-intro">
+    <div class="intro-hero">
+      <h1 class="intro-h1">
+        <span class="intro-line1">You have our</span>
+        <span class="intro-line2">
+          <span class="intro-capsule" id="intro-capsule">
+            <img src="images/fashion.webp" alt="Editorial portrait of a woman in red sunglasses" loading="eager">
+          </span>
+          <span class="intro-word"><em>attention</em><span class="dot">.</span></span>
+        </span>
+      </h1>
+      <p class="intro-sub">Let’s earn theirs.</p>
+    </div>
   </section>
 
-  <section data-theme="offday" class="panel">
-    <div class="headline"><h2>Selected <em>work.</em></h2>${tag(sample)}</div>
-    ${card(projects[0], 'prime')}
+  <section data-theme="light" class="panel sw-section">
+    <div class="sw-head">
+      <h2 class="sw-title">Selected <em>work.</em></h2>
+      <a class="line sw-all" href="/work">View all work ${arrow}</a>
+    </div>
+
+    <div class="sw-grid">
+      <a class="sw-card sw-offday" href="/work/offday" data-project="offday" data-idx="01 / 04" aria-label="View Offday case study">
+        <div class="sw-media sw-ratio-wide" style="view-transition-name:art-offday">
+          ${picture('fashion', projects[0].alt, true)}
+        </div>
+        <div class="sw-meta">
+          <div><h3>Offday</h3><p>Influencer marketing &nbsp; / &nbsp; Streetwear &nbsp; · &nbsp; Concept sample</p></div>
+          <span class="round">${arrow}</span>
+        </div>
+      </a>
+
+      <a class="sw-card sw-sonar" href="/work/sonar" data-project="sonar" data-idx="02 / 04" aria-label="View Sonar case study">
+        <div class="sw-media sw-ratio-port" style="view-transition-name:art-sonar">
+          ${picture('audio', projects[1].alt, true)}
+        </div>
+        <div class="sw-meta">
+          <div><h3>Sonar</h3><p>Films &amp; reels &nbsp; / &nbsp; Audio</p></div>
+          <span class="round">${arrow}</span>
+        </div>
+      </a>
+
+      <a class="sw-card sw-tide" href="/work/tide-house" data-project="tide-house" data-idx="03 / 04" aria-label="View Tide House case study">
+        <div class="sw-media sw-ratio-web sw-web-frame" style="view-transition-name:art-tide-house">
+          <div class="sw-browser-bar"><i></i><i></i><i></i><span>tidehouse.example/book</span></div>
+          <div class="sw-browser-body">
+            ${picture('sea', projects[2].alt, false)}
+            <div class="sw-ui-pill"><span>Check-in: 14–17 Oct</span><strong>Compare 3 sea-view suites →</strong></div>
+          </div>
+        </div>
+        <div class="sw-meta">
+          <div><h3>Tide House</h3><p>Websites &amp; apps &nbsp; / &nbsp; Hospitality</p></div>
+          <span class="round">${arrow}</span>
+        </div>
+      </a>
+
+      <a class="sw-card sw-peel" href="/work/peel" data-project="peel" data-idx="04 / 04" aria-label="View Peel case study">
+        <div class="sw-media sw-ratio-social sw-social-comp" style="view-transition-name:art-peel">
+          ${picture('citrus', projects[3].alt, false)}
+          <div class="sw-social-card" aria-hidden="true">
+            <span class="eyebrow">3:00 PM · Paid Social</span>
+            <strong>Freshly squeezed</strong>
+            <small>18K saves · 3.2× ROAS (sample)</small>
+          </div>
+        </div>
+        <div class="sw-meta">
+          <div><h3>Peel</h3><p>Social &amp; paid media &nbsp; / &nbsp; Beverages</p></div>
+          <span class="round">${arrow}</span>
+        </div>
+      </a>
+    </div>
   </section>
 
-  <section class="panel" data-theme="sonar">
-    <div class="pair">${card(projects[1])}${card(projects[2])}</div>
-  </section>
-
-  <section class="panel" data-theme="peel">
-    ${card(projects[3], 'prime')}
-    <div class="alignend">${link('/work', 'View all projects (06)')}</div>
-  </section>
-
-  <section class="panel" data-theme="mist">
-    <div class="headline"><h2>Sample <em>collaborations.</em></h2>${tag('Concept brands · Internal review')}</div>
-    <div class="brand-strip">${conceptBrands.map(b => `<div class="brand-chip"><strong>${b[0]}</strong><span>${b[1]}</span></div>`).join('')}</div>
+  <section class="panel brands-section" data-theme="light" id="brands-section">
+    <div class="brands-head">
+      <h2 class="brands-title">Brands we’ve <em>worked with</em><span class="dot">.</span></h2>
+      <span class="eyebrow brands-note">Includes illustrative concept brands.</span>
+    </div>
+    <div class="brands-row">
+      ${conceptBrands.map((b, i) => `<a class="brand-logo" href="/work/${b.slug}" style="--brand-color:${b.color};--stagger:${i * 55}ms" aria-label="${b.name} (${b.concept ? 'Concept brand' : 'Client'}) — View project">${b.svg}</a>`).join('')}
+    </div>
   </section>
 
   <section class="panel split" data-theme="light">
@@ -65,7 +124,7 @@ function home() {
     </div>
   </section>
 
-  <section class="panel" data-theme="default">
+  <section class="panel" data-theme="light">
     <div class="headline"><h2>Illustrative <em>impact.</em></h2>${tag('Sample metrics · Subject to verified data')}</div>
     <div class="numbers"><div>
       <div><strong>2.4M</strong>Video views (Offday sample)</div>
@@ -84,7 +143,7 @@ function home() {
     </div>
   </section>
 
-  <section class="panel split" data-theme="mist">
+  <section class="panel split" data-theme="light">
     <div class="copyblock">
       ${tag('Playground')}
       <h2>Independent <em>experiments.</em></h2>
@@ -507,8 +566,9 @@ let panels = [], lastTheme = '', scrollPending = false;
 function tone() {
   scrollPending = false;
   if (!body.classList.contains('inside') || !panels.length) return;
+  const isHome = current === '/home';
   const section = panels.find(p => p.getBoundingClientRect().bottom > innerHeight * 0.48) || panels.at(-1);
-  const name = section.dataset.theme || 'default';
+  const name = isHome ? 'light' : (section.dataset.theme || 'default');
   if (lastTheme === name) return;
   lastTheme = name;
   const p = projects.find(pr => pr.slug === name);
@@ -607,6 +667,7 @@ function render(back = false) {
   });
 
   panels = $$('[data-theme]');
+  if (path === 'home') { setupLivingGallery(); setupBrandsShowcase(); }
   if (path === 'contact') setupWizard();
   if (path === 'playground') setupPlayground();
   $('.notes').onclick = () => review(title);
@@ -653,6 +714,90 @@ if (matchMedia('(pointer:fine)').matches && !reduced) {
   document.addEventListener('pointerout', e => {
     const pill = e.target.closest('.pill');
     if (pill) pill.style.transform = '';
+  });
+}
+
+function setupBrandsShowcase() {
+  const sec = $('#brands-section');
+  if (!sec) return;
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { sec.classList.add('in-view'); io.disconnect(); }
+      }
+    }, { threshold: 0.2 });
+    io.observe(sec);
+  } else {
+    sec.classList.add('in-view');
+  }
+
+  const logos = $$('.brand-logo');
+  if (!logos.length || !matchMedia('(pointer:fine)').matches || reduced) return;
+  let bCursor = $('.brand-cursor');
+  if (!bCursor) {
+    bCursor = document.createElement('div');
+    bCursor.className = 'brand-cursor';
+    bCursor.setAttribute('aria-hidden', 'true');
+    bCursor.textContent = 'View project ↗';
+    document.body.appendChild(bCursor);
+  }
+  logos.forEach(el => {
+    el.addEventListener('pointerenter', () => bCursor.classList.add('active'));
+    el.addEventListener('pointerleave', () => bCursor.classList.remove('active'));
+    el.addEventListener('pointermove', e => {
+      const x = Math.min(innerWidth - 110, Math.max(12, e.clientX + 16));
+      const y = Math.min(innerHeight - 110, Math.max(12, e.clientY - 16));
+      bCursor.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  });
+}
+  const cap = $('#intro-capsule');
+  if (cap && matchMedia('(pointer:fine)').matches && !reduced) {
+    const img = cap.querySelector('img');
+    cap.addEventListener('pointermove', e => {
+      const r = cap.getBoundingClientRect();
+      const dx = (((e.clientX - r.left) / r.width) - 0.5) * -14;
+      const dy = (((e.clientY - r.top) / r.height) - 0.5) * -10;
+      img.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(1.06)`;
+    });
+    cap.addEventListener('pointerleave', () => {
+      img.style.transform = '';
+    });
+  }
+
+  const idxEl = $('#sw-index');
+  const cards = $$('.sw-card');
+  if (!cards.length) return;
+
+  if (idxEl && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target.dataset.idx) {
+          idxEl.textContent = entry.target.dataset.idx;
+        }
+      }
+    }, { threshold: 0.45 });
+    cards.forEach(c => io.observe(c));
+  }
+
+  if (!matchMedia('(pointer:fine)').matches || reduced) return;
+  let cursor = $('.sw-cursor');
+  if (!cursor) {
+    cursor = document.createElement('div');
+    cursor.className = 'sw-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    cursor.textContent = 'View ↗';
+    document.body.appendChild(cursor);
+  }
+  cards.forEach(c => {
+    c.addEventListener('pointerenter', () => {
+      cursor.classList.add('active');
+      if (idxEl && c.dataset.idx) idxEl.textContent = c.dataset.idx;
+    });
+    c.addEventListener('pointerleave', () => cursor.classList.remove('active'));
+    c.addEventListener('pointermove', e => {
+      cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY - 14}px)`;
+    });
   });
 }
 
