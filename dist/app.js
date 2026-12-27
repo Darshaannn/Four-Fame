@@ -94,10 +94,10 @@ function watch(){
 }
 function next(){
  if(body.classList.contains('free')||flight)return
- if(queued&&!paused)go("#home");else if(state==='opening'||state==='gaze')startFilm(state==='gaze')
+ if(queued&&!paused)go("/home");else if(state==='opening'||state==='gaze')startFilm(state==='gaze')
  else if(paused)setPause(false)
  else if(state==='court'){queued=true;$('.advance span:last-child').textContent='View work'}
- else go("#home")
+ else go("/home")
 }
 function arrive(){
  clearTimeout(delay)
@@ -108,11 +108,11 @@ function arrive(){
   const left=rect.left+(rect.width-w)*x+w*.337,top=rect.top+(rect.height-h)*y+h*.356
   const start={left:left+'px',top:top+'px',width:(w*.113)+'px',height:(h*.412)+'px',borderRadius:'12px'}
   const full={left:'0px',top:'0px',width:'100%',height:'100%',borderRadius:'0px'}
-  if(reduced){go("#home");return}
+  if(reduced){go("/home");return}
   flight=portal.animate([{...start,opacity:0},{...start,opacity:1,offset:.24},{...start,opacity:1,offset:.41,easing:'cubic-bezier(.73,0,.19,1)'},{...full,opacity:1}],{duration:1250,fill:'forwards'})
   flight.onfinish=()=>{
    if(!flight)return
-   go("#home")
+   go("/home")
    $('.agency').animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:680,easing:'ease-out'})
   }
  },260)
@@ -122,8 +122,12 @@ function menu(open){
  body.classList.toggle('open',open)
  $('.menu').setAttribute('aria-expanded',String(open))
  $('.menu').setAttribute('aria-label',open?'Close menu':'Open menu')
+ const mm=$('#mobile-menu')
+ if(mm){mm.hidden=!open;mm.setAttribute('aria-hidden',String(!open))}
 }
 $('.menu').onclick=()=>menu(!body.classList.contains('open'))
+const mobileReplay=$('.mobile-replay')
+if(mobileReplay)mobileReplay.onclick=()=>{menu(false);go('/')}
 function clear(){
  run++;menu(false);pauseAll()
  if(flight){flight.cancel();flight=null}
