@@ -107,53 +107,196 @@ function home() {
     </div>
   </section>
 
-  <section class="panel split" data-theme="light">
-    <div>
-      ${tag('Capabilities')}
-      <h2>What we <em>do.</em></h2>
-      <p>Four integrated disciplines built to work together from the first creator brief to the final conversion.</p>
-      ${link('/services', 'All services')}
+  <section class="panel wwd-section" data-theme="light" id="wwd-section">
+    <div class="wwd-head">
+      <h2 class="wwd-title">What we <em>do</em><span class="dot">.</span></h2>
+      <a class="line wwd-all" href="/services">All services ${arrow}</a>
     </div>
-    <div class="cap-explorer">
-      ${services.map((s, i) => `
-        <a class="cap-row" href="/services/${s.slug}">
-          <small>0${i + 1}</small>
-          <div><h3>${s.name}</h3><p>${s.intro}</p></div>
-          <span class="round">${arrow}</span>
-        </a>`).join('')}
+    <div class="wwd-brief-bar">
+      <p class="wwd-brief">One jacket. From desk to dance floor.</p>
+      <span class="eyebrow wwd-label">OFFDAY / CONCEPT CAMPAIGN</span>
+    </div>
+
+    <div class="wwd-layout">
+      <div class="wwd-list" role="list">
+        <a class="wwd-row is-active" href="/services/influencer-marketing" data-wwd="0">
+          <span class="wwd-num">01</span>
+          <div class="wwd-copy"><h3>Influencer marketing</h3><p>We find creators who can make the jacket part of their own Friday plans.</p></div>
+          <span class="wwd-arrow">${arrow}</span>
+        </a>
+        <a class="wwd-row" href="/services/films-and-reels" data-wwd="1">
+          <span class="wwd-num">02</span>
+          <div class="wwd-copy"><h3>Films &amp; reels</h3><p>We turn the moment work ends into a six-second film.</p></div>
+          <span class="wwd-arrow">${arrow}</span>
+        </a>
+        <a class="wwd-row" href="/services/websites-and-apps" data-wwd="2">
+          <span class="wwd-num">03</span>
+          <div class="wwd-copy"><h3>Websites &amp; apps</h3><p>We build the journey from discovering the jacket to choosing a size and checking out.</p></div>
+          <span class="wwd-arrow">${arrow}</span>
+        </a>
+        <a class="wwd-row" href="/services/social-and-paid-media" data-wwd="3">
+          <span class="wwd-num">04</span>
+          <div class="wwd-copy"><h3>Social &amp; paid media</h3><p>We test different openings and invest in the creative that performs best.</p></div>
+          <span class="wwd-arrow">${arrow}</span>
+        </a>
+      </div>
+
+      <div class="wwd-stage" aria-live="polite">
+        <div class="wwd-pane is-active" data-pane="0">
+          <div class="wwd-creator-brief">
+            <div class="wwd-pane-top"><span class="eyebrow">OFFDAY</span><span class="eyebrow">CREATOR BRIEF / 01</span></div>
+            <div class="wwd-creator-mid">
+              <img src="images/head.webp" alt="Offday creator brief moodboard" loading="lazy">
+              <blockquote>“Show us where you go the minute you clock out.”</blockquote>
+            </div>
+            <div class="wwd-creator-foot">
+              <p>One jacket. Three creators. Three different Friday nights.</p>
+              <small>Keep the jacket in every transition. Make the night your own.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="wwd-pane" data-pane="1">
+          <div class="wwd-storyboard">
+            <div class="wwd-pane-top"><span class="eyebrow">OFFDAY</span><span class="eyebrow">STORYBOARD / 06s</span></div>
+            <div class="wwd-frames">
+              <div class="wwd-frame"><span>FRAME 01</span><strong>05:59 PM</strong><p>The laptop closes.</p></div>
+              <div class="wwd-frame"><span>FRAME 02</span><strong>06:00 PM</strong><p>The music starts.</p></div>
+            </div>
+            <small class="wwd-note">Match cut connecting the same jacket between desk and venue.</small>
+          </div>
+        </div>
+
+        <div class="wwd-pane" data-pane="2">
+          <div class="wwd-ecom">
+            <div class="wwd-pane-top"><span class="eyebrow">OFFDAY</span><span class="eyebrow">PRODUCT PREVIEW</span></div>
+            <div class="wwd-ecom-body">
+              <div class="wwd-garment" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><path d="M36 22 48 16h24l12 6 16 18-12 14-8-8v54H40V46l-8 8-12-14Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="60" y1="22" x2="60" y2="100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+              </div>
+              <div class="wwd-ecom-info">
+                <h3>The Friday Jacket</h3>
+                <div class="wwd-sizes" aria-label="Illustrative sizes"><span>S</span><span class="sel">M</span><span>L</span><span>XL</span></div>
+                <span class="wwd-bag-btn">Add to bag</span>
+              </div>
+            </div>
+            <small class="wwd-note">Illustrative product interface preview.</small>
+          </div>
+        </div>
+
+        <div class="wwd-pane" data-pane="3">
+          <div class="wwd-ab">
+            <div class="wwd-pane-top"><span class="eyebrow">OFFDAY</span><span class="eyebrow">TESTING THE OPENING HOOK</span></div>
+            <div class="wwd-ab-grid">
+              <div class="wwd-ab-card"><span>VERSION A</span><strong>“Your 9-to-5 jacket has plans after 6.”</strong></div>
+              <div class="wwd-ab-card alt"><span>VERSION B</span><strong>“One jacket. Two sides of Friday.”</strong></div>
+            </div>
+            <small class="wwd-note">Comparing two opening hooks before scaling media spend.</small>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="panel" data-theme="light">
-    <div class="headline"><h2>Illustrative <em>impact.</em></h2>${tag('Sample metrics · Subject to verified data')}</div>
-    <div class="numbers"><div>
-      <div><strong>2.4M</strong>Video views (Offday sample)</div>
-      <div><strong>31%</strong>Direct bookings lift (Tide House sample)</div>
-      <div><strong>3.2×</strong>Ad spend return (Peel sample)</div>
-    </div></div>
-  </section>
+  <section class="panel imp-wrap" data-theme="light" id="imp-section">
+    <div class="imp-panel">
+      <div class="imp-head">
+        <h2 class="imp-title">What changed <em>after us</em><span class="dot">.</span></h2>
+        <span class="eyebrow imp-note">Illustrative results · Concept campaigns</span>
+      </div>
+      <div class="imp-grid">
+        <a class="imp-item imp-1" href="/work/offday" aria-label="2.4M Video views — OFFDAY Influencer marketing case study">
+          <div class="imp-top">
+            <strong class="imp-num" data-prefix="" data-target="2.4" data-decimals="1" data-suffix="M" aria-label="2.4M">2.4M</strong>
+            <div class="imp-photo"><img src="images/fashion.webp" alt="Offday streetwear campaign" loading="lazy"></div>
+          </div>
+          <div class="imp-meta">
+            <span class="imp-desc">Video views</span>
+            <span class="imp-proj">OFFDAY ${arrow}</span>
+            <small class="imp-svc">Influencer marketing</small>
+          </div>
+        </a>
 
-  <section class="panel split" data-theme="light">
-    <div>${picture('team2', 'Light-filled creative studio')}</div>
-    <div class="copyblock">
-      ${tag('About Four Fame')}
-      <h2>Who’s behind <em>the wall?</em></h2>
-      <p>Our producers, designers and developers work as one unit. The raised U in FOUR FAME turns “for fame” into our name and makes room for you—the audience.</p>
-      ${link('/about', 'Meet the team')}
+        <a class="imp-item imp-2" href="/work/tide-house" aria-label="+31% Direct bookings — Tide House Websites & apps case study">
+          <div class="imp-top">
+            <strong class="imp-num" data-prefix="+" data-target="31" data-decimals="0" data-suffix="%" aria-label="+31%">+31%</strong>
+            <div class="imp-photo"><img src="images/sea.webp" alt="Tide House coastal hospitality" loading="lazy"></div>
+          </div>
+          <div class="imp-meta">
+            <span class="imp-desc">Direct bookings</span>
+            <span class="imp-proj">Tide House ${arrow}</span>
+            <small class="imp-svc">Websites &amp; apps</small>
+          </div>
+        </a>
+
+        <a class="imp-item imp-3" href="/work/peel" aria-label="3.2× Return on ad spend — Peel! Social & paid media case study">
+          <div class="imp-top">
+            <strong class="imp-num" data-prefix="" data-target="3.2" data-decimals="1" data-suffix="×" aria-label="3.2×">3.2×</strong>
+            <div class="imp-photo"><img src="images/citrus.webp" alt="Peel! cold-pressed citrus campaign" loading="lazy"></div>
+          </div>
+          <div class="imp-meta">
+            <span class="imp-desc">Return on ad spend</span>
+            <span class="imp-proj">Peel! ${arrow}</span>
+            <small class="imp-svc">Social &amp; paid media</small>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="panel split" data-theme="light">
-    <div class="copyblock">
-      ${tag('Playground')}
-      <h2>Independent <em>experiments.</em></h2>
-      <p>Interactive typography, colour composition and rearrangeable poster studies built in-house.</p>
-      ${link('/playground', 'Open Playground')}
+  <section class="panel ff-about-preview" data-theme="light">
+    <div class="ff-about-top">
+      <h2 class="ff-about-title">Who’s behind<br><em>the wall</em><span class="dot">?</span></h2>
+      <div class="ff-about-copy">
+        <p class="ff-about-lead">We’re four founders working across creator partnerships, film, technology and media.</p>
+        <p class="ff-about-sub">The raised U in FOUR FAME is for <em class="ff-about-you">you</em>.</p>
+        <a class="line ff-about-link" href="/about">About FOUR FAME ${arrow}</a>
+      </div>
     </div>
-    <div class="pg-teaser">
-      <div class="pg-teaser-box"><span>01</span><strong>Kinetic Type</strong></div>
-      <div class="pg-teaser-box"><span>02</span><strong>Colour Composer</strong></div>
-      <div class="pg-teaser-box"><span>03</span><strong>Poster Grid</strong></div>
+    <figure class="ff-about-figure">
+      <div class="ff-about-media">
+        <img src="images/team2.webp" alt="Light-filled creative studio" loading="lazy">
+      </div>
+      <figcaption class="ff-about-caption">Studio placeholder · Founder portrait pending</figcaption>
+    </figure>
+  </section>
+
+  <section class="panel ff-remix" data-theme="light" id="ff-remix">
+    <div class="ff-remix-head">
+      <h2 class="ff-remix-title">Your <em>turn</em><span class="dot">.</span></h2>
+      <a class="line ff-remix-open" href="/playground">Open Playground ${arrow}</a>
+    </div>
+
+    <div class="ff-remix-poster" data-comp="0" aria-label="Interactive typographic poster: Made you look.">
+      <div class="ff-remix-comp ff-remix-c1 is-active" aria-hidden="false">
+        <span class="ff-c1-top">Made you</span>
+        <span class="ff-c1-bot"><em>look</em><span class="dot">.</span></span>
+      </div>
+
+      <div class="ff-remix-comp ff-remix-c2" aria-hidden="true">
+        <span class="ff-c2-top">MADE YOU</span>
+        <span class="ff-c2-look">
+          <span>L</span>
+          <span class="ff-eye-o" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14"/><circle class="ff-pupil" cx="50" cy="50" r="10" fill="#C7AEE2"/></svg></span>
+          <span class="ff-eye-o" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="14"/><circle class="ff-pupil" cx="50" cy="50" r="10" fill="#C7AEE2"/></svg></span>
+          <span>K<span class="ff-c2-dot">.</span></span>
+        </span>
+      </div>
+
+      <div class="ff-remix-comp ff-remix-c3" aria-hidden="true">
+        <span class="ff-c3-l1">MADE</span>
+        <span class="ff-c3-l2">YOU</span>
+        <span class="ff-c3-l3">LOOK<span class="ff-c3-dot">.</span></span>
+      </div>
+    </div>
+
+    <div class="ff-remix-controls">
+      <div class="ff-remix-left">
+        <button type="button" class="ff-remix-btn" id="ff-remix-btn">Remix poster ↻</button>
+        <span class="ff-remix-count" id="ff-remix-count">01 / 03</span>
+      </div>
+      <span class="ff-remix-note">Play with type, colour and layout.</span>
+      <span class="sr-only" id="ff-remix-status" aria-live="polite"></span>
     </div>
   </section>`;
 }
@@ -375,6 +518,55 @@ function notFound() {
     <p class="lead">That route doesn’t exist in this preview. Let’s get you back to the work.</p>
     <div class="filters" style="margin-top:32px">${link('/home', 'Homepage')}${link('/work', 'View all work')}</div>
   </section>`;
+}
+
+function homeFooter() {
+  const yr = new Date().getFullYear();
+  return `<footer class="ff-home-footer" data-theme="light">
+    <div class="ff-hf-closing">
+      <h2 class="ff-hf-headline">Whose <em>attention</em><br>do you want<span class="dot">?</span></h2>
+      <div class="ff-hf-cta-col">
+        <a class="ff-hf-cta" href="/contact">Build a project brief ${arrow}</a>
+        <p class="ff-hf-disclosure">Preview only. Download your brief in six steps. Nothing is sent to FOUR FAME.</p>
+      </div>
+    </div>
+
+    <div class="ff-hf-divider" aria-hidden="true"></div>
+
+    <div class="ff-hf-cols">
+      <div class="ff-hf-brand">
+        <span class="ff-hf-wordmark">FOUR FAME</span>
+        <p>Creative, media and technology.</p>
+      </div>
+      <div class="ff-hf-col">
+        <span class="eyebrow">Explore</span>
+        <a href="/work">Work</a>
+        <a href="/services">Services</a>
+        <a href="/about">About</a>
+        <a href="/playground">Playground</a>
+      </div>
+      <div class="ff-hf-col">
+        <span class="eyebrow">Connect</span>
+        <span class="ff-hf-placeholder">Instagram (pending)</span>
+        <span class="ff-hf-placeholder">LinkedIn (pending)</span>
+        <span class="ff-hf-placeholder">Email (pending)</span>
+      </div>
+      <div class="ff-hf-col">
+        <span class="eyebrow">More</span>
+        <a href="/">Replay intro ↻</a>
+        <a href="/privacy">Privacy</a>
+        <button type="button" class="ff-back-top">Back to top ↑</button>
+      </div>
+    </div>
+
+    <div class="ff-hf-bottom">
+      <span>© ${yr} FOUR FAME</span>
+      <div class="ff-hf-bottom-right">
+        <span>Internal review · Sample content</span>
+        <button class="notes">Review notes ＋</button>
+      </div>
+    </div>
+  </footer>`;
 }
 
 function footer(isContact) {
@@ -658,7 +850,9 @@ function render(back = false) {
   else if (path === 'privacy') { title = 'Privacy'; content = privacy(); }
   else { title = 'Not Found'; content = notFound(); }
 
-  page.innerHTML = content + footer(path === 'contact');
+  page.innerHTML = content + (path === 'home' ? homeFooter() : footer(path === 'contact'));
+  const backTop = $('.ff-back-top');
+  if (backTop) backTop.onclick = () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   document.title = title + ' — FOUR FAME';
   $$('header nav a').forEach(a => {
     const href = a.getAttribute('href');
@@ -667,7 +861,7 @@ function render(back = false) {
   });
 
   panels = $$('[data-theme]');
-  if (path === 'home') { setupLivingGallery(); setupBrandsShowcase(); }
+  if (path === 'home') { setupLivingGallery(); setupBrandsShowcase(); setupWhatWeDo(); setupImpact(); setupHomepageRemix(); }
   if (path === 'contact') setupWizard();
   if (path === 'playground') setupPlayground();
   $('.notes').onclick = () => review(title);
@@ -717,6 +911,114 @@ if (matchMedia('(pointer:fine)').matches && !reduced) {
   });
 }
 
+function setupHomepageRemix() {
+  const sec = $('#ff-remix');
+  if (!sec) return;
+  const poster = sec.querySelector('.ff-remix-poster');
+  const comps = [...sec.querySelectorAll('.ff-remix-comp')];
+  const btn = $('#ff-remix-btn');
+  const count = $('#ff-remix-count');
+  const status = $('#ff-remix-status');
+  if (!poster || !btn || comps.length < 3) return;
+
+  let idx = 0;
+  const names = ['The Editorial', 'The Fourth Wall', 'The Experiment'];
+  btn.onclick = () => {
+    idx = (idx + 1) % 3;
+    poster.dataset.comp = String(idx);
+    comps.forEach((c, i) => {
+      const active = i === idx;
+      c.classList.toggle('is-active', active);
+      c.setAttribute('aria-hidden', String(!active));
+    });
+    if (count) count.textContent = `0${idx + 1} / 03`;
+    if (status) status.textContent = `Composition 0${idx + 1} of 03: ${names[idx]}. Made you look.`;
+    if (idx === 1 && !reduced) {
+      sec.classList.remove('glance');
+      void sec.offsetWidth;
+      sec.classList.add('glance');
+    }
+  };
+}
+
+function setupImpact() {
+  const sec = $('#imp-section');
+  if (!sec) return;
+  const nums = [...sec.querySelectorAll('.imp-num')];
+
+  const animateCounters = () => {
+    if (reduced || !('requestAnimationFrame' in window)) return;
+    const dur = 1350;
+    nums.forEach((el, i) => {
+      const target = parseFloat(el.dataset.target);
+      const dec = parseInt(el.dataset.decimals || '0', 10);
+      const pre = el.dataset.prefix || '';
+      const suf = el.dataset.suffix || '';
+      const start = performance.now() + i * 100;
+      const tick = now => {
+        if (now < start) { requestAnimationFrame(tick); return; }
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = (target * eased).toFixed(dec);
+        el.textContent = pre + val + suf;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = pre + target.toFixed(dec) + suf;
+      };
+      requestAnimationFrame(tick);
+    });
+  };
+
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          sec.classList.add('in-view');
+          animateCounters();
+          io.disconnect();
+        }
+      }
+    }, { threshold: 0.25 });
+    io.observe(sec);
+  } else {
+    sec.classList.add('in-view');
+  }
+
+  const items = [...sec.querySelectorAll('.imp-item')];
+  if (!items.length || !matchMedia('(pointer:fine)').matches || reduced) return;
+  let iCursor = $('.imp-cursor');
+  if (!iCursor) {
+    iCursor = document.createElement('div');
+    iCursor.className = 'imp-cursor';
+    iCursor.setAttribute('aria-hidden', 'true');
+    iCursor.innerHTML = 'View case<br>study ↗';
+    document.body.appendChild(iCursor);
+  }
+  items.forEach(el => {
+    el.addEventListener('pointerenter', () => iCursor.classList.add('active'));
+    el.addEventListener('pointerleave', () => iCursor.classList.remove('active'));
+    el.addEventListener('pointermove', e => {
+      const x = Math.min(innerWidth - 116, Math.max(12, e.clientX + 18));
+      const y = Math.min(innerHeight - 116, Math.max(12, e.clientY - 18));
+      iCursor.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  });
+}
+
+function setupWhatWeDo() {
+  const sec = $('#wwd-section');
+  if (!sec) return;
+  const rows = [...sec.querySelectorAll('.wwd-row')];
+  const panes = [...sec.querySelectorAll('.wwd-pane')];
+  const activate = idx => {
+    rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
+    panes.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+  };
+  rows.forEach((row, i) => {
+    row.addEventListener('pointerenter', () => activate(i));
+    row.addEventListener('focus', () => activate(i));
+  });
+}
+
 function setupBrandsShowcase() {
   const sec = $('#brands-section');
   if (!sec) return;
@@ -751,6 +1053,8 @@ function setupBrandsShowcase() {
     });
   });
 }
+
+function setupLivingGallery() {
   const cap = $('#intro-capsule');
   if (cap && matchMedia('(pointer:fine)').matches && !reduced) {
     const img = cap.querySelector('img');
