@@ -629,3 +629,60 @@ body.open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .ff-ow-item,.ff-ow-sticky-inner,.ff-ow-media img{transition:none}
 }
+
+/* Homepage Brand Identity, Motion Design & Portfolio Refinement */
+.inside nav a:after{background:#7135E5;height:1.5px;transform-origin:left;transition:transform .22s var(--ease)}
+.inside .talk{position:relative;overflow:hidden;z-index:1;transition:color .3s var(--ease)}
+.inside .talk:before{content:'';position:absolute;inset:0;background:#7135E5;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);z-index:-1}
+.inside .talk:hover:before,.inside .talk:focus-visible:before{transform:scaleX(1)}
+.inside .talk:hover,.inside .talk:focus-visible{color:#F9F7FC;background:var(--cta-bg,var(--type))}
+.inside .talk:hover svg{transform:translate(4px,-4px)}
+.ff-hp-media video{transition:transform .6s var(--ease)}
+.ff-hp-media:hover video{transform:scale(1.025)}
+.ff-hp-scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(25,10,32,.48) 100%);opacity:.45;transition:opacity .6s ease;pointer-events:none}
+.ff-hp-media:hover .ff-hp-scrim{opacity:.85}
+.ff-hp-label{position:absolute;left:24px;bottom:74px;z-index:2;color:#F9F7FC;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.ff-hp-label strong{font:600 15px/1.2 'Clash Display',sans-serif;letter-spacing:-.01em}
+.ff-hp-label span{font:400 12px/1.2 Satoshi,sans-serif;color:#EDE4F6;opacity:.85}
+.ff-hp-media:hover .ff-hp-play{background:#7135E5;transform:scale(1.04)}
+.ff-brand-intro{grid-template-columns:42fr 58fr}
+.ff-bi-title{font:600 clamp(38px,4.2vw,68px)/.98 'Clash Display',sans-serif}
+.ff-bi-title .dot{color:#7135E5}
+.ff-marker-svg{width:18px;height:12px;display:inline-block;vertical-align:middle}
+.ff-bi-statement{font:600 clamp(32px,3.6vw,58px)/1.02 'Clash Display',sans-serif;letter-spacing:-.035em;color:#2E1232;margin:0 0 18px}
+.ff-bi-statement em{font:italic 400 1.06em/.9 'Instrument Serif',serif;color:#674D70}
+.ff-bi-body{font:400 clamp(17px,1.35vw,22px)/1.5 Satoshi,sans-serif;color:#2E1232;margin:0 0 22px;max-width:46ch}
+.ff-bi-more{color:#2E1232}
+.ff-reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.ff-brand-intro.in-view .ff-reveal{opacity:1;transform:none}
+.ff-ow-sticky{top:22vh}
+.ff-ow-heading{font:600 clamp(28px,2.8vw,46px)/1 'Clash Display',sans-serif;letter-spacing:-.03em;color:#2E1232;margin:0 0 24px}
+.ff-ow-heading em{font:italic 400 1.06em/.9 'Instrument Serif',serif;color:#674D70}
+.ff-ow-heading .dot{color:#7135E5}
+.ff-ow-nav{position:relative;display:flex;flex-direction:column;gap:8px;padding-left:28px;margin-bottom:24px}
+.ff-ow-marker{position:absolute;left:0;top:0;display:grid;place-items:center;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.ff-ow-nav-item{display:flex;align-items:center;gap:10px;text-align:left;padding:4px 0;font:600 clamp(20px,1.9vw,30px)/1.15 'Clash Display',sans-serif;letter-spacing:-.025em;color:#AAA5A9;transition:color .3s ease,transform .22s var(--ease)}
+.ff-ow-nav-item.is-active{color:#2E1232}
+.ff-ow-nav-item:not(.is-active):hover{color:#674D70;transform:translateX(5px)}
+.ff-ow-nav-arr{font-size:16px;color:#7135E5;opacity:0;transform:translateX(-4px);transition:opacity .22s ease,transform .22s ease}
+.ff-ow-nav-item:not(.is-active):hover .ff-ow-nav-arr{opacity:1;transform:none}
+.ff-ow-counter{display:flex;align-items:center;gap:6px;font:500 14px/1 Satoshi,sans-serif;letter-spacing:.08em;color:#674D70;font-variant-numeric:tabular-nums;margin-bottom:18px;overflow:hidden}
+.ff-ow-num{display:inline-block;color:#2E1232;transition:transform .3s var(--ease),opacity .3s ease}
+.ff-ow-num.is-changing{transform:translateY(-100%);opacity:0}
+.ff-ow-all-link{color:#2E1232}
+.ff-ow-item{opacity:.35}
+.ff-ow-item.is-active{opacity:1}
+.ff-ow-item .ff-ow-media img{transform:scale(1.045);transition:transform .9s var(--ease)}
+.ff-ow-item.in-view .ff-ow-media img{transform:scale(1)}
+.ff-ow-item.in-view .ff-ow-media:hover img{transform:scale(1.03)}
+.ff-ow-cursor{position:fixed;top:0;left:0;z-index:28;width:96px;height:96px;border-radius:50%;background:#7135E5;color:#F9F7FC;font:500 13px/1.15 Satoshi,sans-serif;display:grid;place-items:center;text-align:center;padding:10px;pointer-events:none;opacity:0;scale:.75;transition:opacity .22s ease,scale .25s var(--ease);will-change:transform}
+.ff-ow-cursor.active{opacity:1;scale:1}
+@media(max-width:900px){
+ .ff-brand-intro{grid-template-columns:1fr}
+ .ff-hp-label{bottom:68px;left:16px}
+ .ff-ow-cursor{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .ff-reveal,.ff-ow-item .ff-ow-media img,.ff-ow-marker,.ff-ow-num{transition:none;opacity:1;transform:none}
+ .ff-ow-cursor{display:none}
+}

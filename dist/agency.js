@@ -30,25 +30,36 @@ const workShowcase = [
   { slug: 'relay', name: 'RELAY', cat: 'Integrated Campaign', year: '2026', headline: 'No one runs alone.', desc: 'A community-led campaign connecting runners, creators and everyday movement through shared experiences.', photo: 'run', alt: 'Relay running club campaign' }
 ];
 
+const markerSvg = `<svg class="ff-marker-svg" viewBox="0 0 18 12" aria-hidden="true"><polygon points="5,0 18,0 13,12 0,12" fill="#7135E5"/></svg>`;
+
 function home() {
   return `
   <section data-theme="light" class="panel top ff-hp-wrap" id="ff-hero-preview">
     <div class="ff-hp-media">
       <video id="ff-idle-vid" playsinline muted loop preload="metadata" poster="cover.webp" src="drift.mp4"></video>
+      <div class="ff-hp-scrim" aria-hidden="true"></div>
+      <div class="ff-hp-label">
+        <strong>The Celestial Court</strong>
+        <span>A FOUR FAME Original</span>
+      </div>
       <div class="ff-hp-controls">
-        <button type="button" class="ff-hp-play" id="ff-hp-play" aria-label="Play full Celestial Court film">Play film ▶</button>
+        <button type="button" class="ff-hp-play" id="ff-hp-play" aria-label="Play full Celestial Court film">Play Film ▶</button>
         <button type="button" class="ff-hp-pause" id="ff-hp-pause" aria-label="Pause idle motion">Pause</button>
       </div>
     </div>
   </section>
 
-  <section data-theme="light" class="panel ff-brand-intro">
+  <section data-theme="light" class="panel ff-brand-intro" id="ff-brand-intro">
     <div class="ff-bi-left">
-      <h1 class="ff-bi-title">We’re FOUR FAME.</h1>
-      <p class="ff-bi-sub">Creative, Media &amp; Technology Agency</p>
+      <h1 class="ff-bi-title">
+        <span class="ff-reveal" style="--d:0ms">We’re</span>
+        <span class="ff-reveal" style="--d:90ms">FOUR FAME<span class="dot">.</span> ${markerSvg}</span>
+      </h1>
     </div>
     <div class="ff-bi-right">
-      <p>We connect brands with people through creator partnerships, films and digital experiences. From the first idea to the final interaction, we make work worth paying attention to.</p>
+      <h2 class="ff-bi-statement ff-reveal" style="--d:180ms">We make brands<br><em>worth watching.</em></h2>
+      <p class="ff-bi-body ff-reveal" style="--d:270ms">We connect brands with audiences through creator partnerships, films and digital experiences. From the first idea to the final interaction, we bring creative and technology together.</p>
+      <a class="line ff-bi-more ff-reveal" style="--d:360ms" href="/about">More about us ${arrow}</a>
     </div>
   </section>
 
@@ -56,15 +67,22 @@ function home() {
     <div class="ff-ow-grid">
       <aside class="ff-ow-sticky">
         <div class="ff-ow-sticky-inner" id="ff-ow-panel">
-          <span class="eyebrow ff-ow-kicker">Our Work</span>
-          <h2 class="ff-ow-client" id="ff-ow-client">${workShowcase[0].name}</h2>
-          <p class="ff-ow-headline" id="ff-ow-headline">${workShowcase[0].headline}</p>
-          <p class="ff-ow-desc" id="ff-ow-desc">${workShowcase[0].desc}</p>
-          <div class="ff-ow-meta">
-            <span id="ff-ow-cat">${workShowcase[0].cat}</span>
-            <span id="ff-ow-year">${workShowcase[0].year}</span>
+          <h2 class="ff-ow-heading">Our <em>Work</em><span class="dot">.</span></h2>
+          <div class="ff-ow-nav" id="ff-ow-nav" role="list">
+            <span class="ff-ow-marker" id="ff-ow-marker" aria-hidden="true">${markerSvg}</span>
+            ${workShowcase.map((p, i) => `
+              <button type="button" class="ff-ow-nav-item${i === 0 ? ' is-active' : ''}" data-ow-target="${i}">
+                <span class="ff-ow-nav-name">${p.name}</span>
+                <span class="ff-ow-nav-arr" aria-hidden="true">↗</span>
+              </button>
+            `).join('')}
           </div>
-          <a class="line ff-ow-link" id="ff-ow-link" href="/work/${workShowcase[0].slug}">View project ${arrow}</a>
+          <div class="ff-ow-counter" aria-live="polite">
+            <span class="ff-ow-num" id="ff-ow-num">01</span>
+            <span class="ff-ow-sep">/</span>
+            <span class="ff-ow-tot">05</span>
+          </div>
+          <a class="line ff-ow-all-link" href="/work">View all work ${arrow}</a>
           <span class="ff-ow-disclosure">Concept portfolio · Sample brands</span>
         </div>
       </aside>
@@ -72,7 +90,7 @@ function home() {
       <div class="ff-ow-list">
         ${workShowcase.map((p, i) => `
           <article class="ff-ow-item${i === 0 ? ' is-active' : ''}" data-ow-idx="${i}">
-            <a class="ff-ow-media" href="/work/${p.slug}" aria-label="View ${p.name} case study">
+            <a class="ff-ow-media" href="/work/${p.slug}" style="view-transition-name:art-${p.slug}" aria-label="View ${p.name} case study">
               ${picture(p.photo, p.alt, i < 2)}
             </a>
             <div class="ff-ow-mobile-info">
@@ -83,9 +101,6 @@ function home() {
             </div>
           </article>
         `).join('')}
-        <div class="ff-ow-all">
-          <a class="line" href="/work">View all work ${arrow}</a>
-        </div>
       </div>
     </div>
   </section>
@@ -1119,29 +1134,54 @@ function setupHeroPreview() {
 }
 
 function setupOurWork() {
+  const bi = $('#ff-brand-intro');
+  if (bi) {
+    if ('IntersectionObserver' in window && !reduced) {
+      const bio = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) { bi.classList.add('in-view'); bio.disconnect(); }
+      }, { threshold: 0.25 });
+      bio.observe(bi);
+    } else {
+      bi.classList.add('in-view');
+    }
+  }
+
   const sec = $('#ff-our-work');
   if (!sec) return;
   const items = [...sec.querySelectorAll('.ff-ow-item')];
-  const clientEl = $('#ff-ow-client'), headEl = $('#ff-ow-headline'), descEl = $('#ff-ow-desc'), catEl = $('#ff-ow-cat'), yearEl = $('#ff-ow-year'), linkEl = $('#ff-ow-link'), panel = $('#ff-ow-panel');
-  if (!items.length || !panel) return;
+  const navItems = [...sec.querySelectorAll('.ff-ow-nav-item')];
+  const marker = $('#ff-ow-marker'), numEl = $('#ff-ow-num');
+  if (!items.length) return;
 
   let activeIdx = 0;
+  const moveMarker = idx => {
+    if (!marker || !navItems[idx]) return;
+    const target = navItems[idx];
+    const y = target.offsetTop + (target.offsetHeight - marker.offsetHeight) / 2;
+    marker.style.transform = `translateY(${y.toFixed(1)}px)`;
+  };
+  moveMarker(0);
+
   const setActive = idx => {
     if (idx === activeIdx || !workShowcase[idx]) return;
     activeIdx = idx;
     items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-    const p = workShowcase[idx];
-    panel.classList.add('is-swapping');
-    setTimeout(() => {
-      if (clientEl) clientEl.textContent = p.name;
-      if (headEl) headEl.textContent = p.headline;
-      if (descEl) descEl.textContent = p.desc;
-      if (catEl) catEl.textContent = p.cat;
-      if (yearEl) yearEl.textContent = p.year;
-      if (linkEl) linkEl.setAttribute('href', '/work/' + p.slug);
-      panel.classList.remove('is-swapping');
-    }, reduced ? 0 : 140);
+    navItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    moveMarker(idx);
+    if (numEl) {
+      numEl.classList.add('is-changing');
+      setTimeout(() => {
+        numEl.textContent = '0' + (idx + 1);
+        numEl.classList.remove('is-changing');
+      }, reduced ? 0 : 150);
+    }
   };
+
+  navItems.forEach((btn, i) => {
+    btn.onclick = () => {
+      if (items[i]) items[i].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    };
+  });
 
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
@@ -1150,7 +1190,49 @@ function setupOurWork() {
       }
     }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.01 });
     items.forEach(el => io.observe(el));
+
+    if (!reduced) {
+      const enterIo = new IntersectionObserver(entries => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('in-view'); enterIo.unobserve(e.target); }
+        }
+      }, { threshold: 0.12 });
+      items.forEach(el => enterIo.observe(el));
+    } else {
+      items.forEach(el => el.classList.add('in-view'));
+    }
+  } else {
+    items.forEach(el => el.classList.add('in-view'));
   }
+
+  if (!matchMedia('(pointer:fine)').matches || reduced) return;
+  let owCursor = $('.ff-ow-cursor');
+  if (!owCursor) {
+    owCursor = document.createElement('div');
+    owCursor.className = 'ff-ow-cursor';
+    owCursor.setAttribute('aria-hidden', 'true');
+    owCursor.textContent = 'View project ↗';
+    document.body.appendChild(owCursor);
+  }
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = false;
+  const tick = () => {
+    cx += (tx - cx) * 0.18;
+    cy += (ty - cy) * 0.18;
+    owCursor.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+    if (active || Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) raf = requestAnimationFrame(tick);
+    else raf = 0;
+  };
+  items.forEach(item => {
+    const media = item.querySelector('.ff-ow-media');
+    if (!media) return;
+    media.addEventListener('pointerenter', e => {
+      active = true; tx = cx = e.clientX - 48; ty = cy = e.clientY - 48;
+      owCursor.classList.add('active');
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+    media.addEventListener('pointerleave', () => { active = false; owCursor.classList.remove('active'); });
+    media.addEventListener('pointermove', e => { tx = e.clientX - 48; ty = e.clientY - 48; });
+  });
 }
 
 render();
