@@ -395,3 +395,15 @@ const founders = [
   ['Kabir Rao', 'Design & technology', 'Turns campaign ideas into websites and apps, then tests how people use them.'],
   ['Sana Kapoor', 'Media strategy', 'Plans channel budgets and measures which creative ideas turn into enquiries.']
 ];
+
+// Centralized Worth Watching film gallery data (concept/placeholder entries for internal review).
+const worthWatchingFilms = [
+  { id: 'ww-offday', brand: 'OFFDAY', category: 'Creator Campaigns', title: 'Offday Creator Launch', desc: 'Friday starts whenever you say it does.', poster: 'images/fashion.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '16 / 9', focal: 'center 20%', featured: true, projectUrl: '/work/offday', concept: true },
+  { id: 'ww-sonar', brand: 'SONAR', category: 'Brand Films', title: 'Sonar Brand Film', desc: 'What does silence sound like?', poster: 'images/audio.webp', previewVideo: 'videos/sonar.mp4', fullVideo: 'videos/sonar.mp4', duration: null, aspect: '16 / 9', focal: 'center center', featured: false, projectUrl: '/work/sonar', concept: true },
+  { id: 'ww-peel', brand: 'PEEL!', category: 'Reels', title: 'Peel! Afternoon Reel', desc: 'A little chaos in every sip.', poster: 'images/citrus.webp', previewVideo: 'videos/peel.mp4', fullVideo: 'videos/peel.mp4', duration: null, aspect: '9 / 16', focal: 'center center', featured: false, projectUrl: '/work/peel', concept: true },
+  { id: 'ww-relay', brand: 'RELAY', category: 'Creator Campaigns', title: 'Relay First Kilometre', desc: 'The race before the race.', poster: 'images/run.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '9 / 16', focal: 'center center', featured: false, projectUrl: '/work/relay', concept: true },
+  { id: 'ww-tide', brand: 'Tide House', category: 'Brand Films', title: 'Tide House Escape', desc: 'Somewhere between staying and escaping.', poster: 'images/sea.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '16 / 9', focal: 'center center', featured: false, projectUrl: '/work/tide-house', concept: true },
+  { id: 'ww-grounds', brand: 'Common Grounds', category: 'Reels', title: 'Common Grounds Morning', desc: 'Before the city wakes up.', poster: 'images/cafe.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '9 / 16', focal: 'center center', featured: false, projectUrl: '/work/common-grounds', concept: true },
+  { id: 'ww-aura', brand: 'AURA', category: 'AI Commercials', title: 'AURA Concept Spot', desc: 'An impossible world, bottled.', poster: 'images/head.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '4 / 5', focal: 'center 25%', featured: false, projectUrl: null, concept: true },
+  { id: 'ww-afterhours', brand: 'AFTERHOURS', category: 'AI Commercials', title: 'AFTERHOURS Spec Film', desc: 'What happens after the lights go out?', poster: 'images/club.webp', previewVideo: null, fullVideo: null, duration: null, aspect: '16 / 9', focal: 'center center', featured: false, projectUrl: null, concept: true }
+];

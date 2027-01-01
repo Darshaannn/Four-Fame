@@ -43,66 +43,98 @@ function home() {
         <span>A FOUR FAME Original</span>
       </div>
       <div class="ff-hp-controls">
-        <button type="button" class="ff-hp-play" id="ff-hp-play" aria-label="Play full Celestial Court film">Play Film ▶</button>
+        <button type="button" class="ff-hp-play" id="ff-hp-play" aria-label="Play full Celestial Court film">▶</button>
         <button type="button" class="ff-hp-pause" id="ff-hp-pause" aria-label="Pause idle motion">Pause</button>
       </div>
+      <div class="ff-hp-progress" aria-hidden="true"><i></i></div>
     </div>
   </section>
 
   <section data-theme="light" class="panel ff-brand-intro" id="ff-brand-intro">
-    <div class="ff-bi-left">
-      <h1 class="ff-bi-title">
-        <span class="ff-reveal" style="--d:0ms">We’re</span>
-        <span class="ff-reveal" style="--d:90ms">FOUR FAME<span class="dot">.</span> ${markerSvg}</span>
-      </h1>
+    <div class="ff-bi-col-main">
+      <h1 class="ff-bi-statement ff-reveal" style="--d:0ms">We make brands <em>worth watching.</em></h1>
     </div>
-    <div class="ff-bi-right">
-      <h2 class="ff-bi-statement ff-reveal" style="--d:180ms">We make brands<br><em>worth watching.</em></h2>
-      <p class="ff-bi-body ff-reveal" style="--d:270ms">We connect brands with audiences through creator partnerships, films and digital experiences. From the first idea to the final interaction, we bring creative and technology together.</p>
-      <a class="line ff-bi-more ff-reveal" style="--d:360ms" href="/about">More about us ${arrow}</a>
+    <div class="ff-bi-col-sub">
+      <p class="ff-bi-body ff-reveal" style="--d:120ms">FOUR FAME is a creative digital agency connecting brands with people through creators, films and technology.</p>
+      <a class="line ff-bi-more ff-reveal" style="--d:200ms" href="/about">More about us ${arrow}</a>
     </div>
   </section>
 
-  <section data-theme="light" class="panel ff-ow-section" id="ff-our-work">
-    <div class="ff-ow-grid">
-      <aside class="ff-ow-sticky">
-        <div class="ff-ow-sticky-inner" id="ff-ow-panel">
-          <h2 class="ff-ow-heading">Our <em>Work</em><span class="dot">.</span></h2>
-          <div class="ff-ow-nav" id="ff-ow-nav" role="list">
-            <span class="ff-ow-marker" id="ff-ow-marker" aria-hidden="true">${markerSvg}</span>
-            ${workShowcase.map((p, i) => `
-              <button type="button" class="ff-ow-nav-item${i === 0 ? ' is-active' : ''}" data-ow-target="${i}">
-                <span class="ff-ow-nav-name">${p.name}</span>
-                <span class="ff-ow-nav-arr" aria-hidden="true">↗</span>
-              </button>
-            `).join('')}
-          </div>
-          <div class="ff-ow-counter" aria-live="polite">
-            <span class="ff-ow-num" id="ff-ow-num">01</span>
-            <span class="ff-ow-sep">/</span>
-            <span class="ff-ow-tot">05</span>
-          </div>
-          <a class="line ff-ow-all-link" href="/work">View all work ${arrow}</a>
-          <span class="ff-ow-disclosure">Concept portfolio · Sample brands</span>
-        </div>
-      </aside>
-
-      <div class="ff-ow-list">
+  <section data-theme="light" class="ff-ow-wrap" id="ff-our-work">
+    <div class="ff-ow-stage" id="ff-ow-stage">
+      <div class="ff-ow-bg">
         ${workShowcase.map((p, i) => `
-          <article class="ff-ow-item${i === 0 ? ' is-active' : ''}" data-ow-idx="${i}">
-            <a class="ff-ow-media" href="/work/${p.slug}" style="view-transition-name:art-${p.slug}" aria-label="View ${p.name} case study">
-              ${picture(p.photo, p.alt, i < 2)}
-            </a>
-            <div class="ff-ow-mobile-info">
-              <div class="ff-ow-meta"><span>${p.cat}</span><span>${p.year}</span></div>
-              <h3>${p.name}</h3>
-              <p>${p.desc}</p>
-              <a class="line" href="/work/${p.slug}">View project ${arrow}</a>
-            </div>
-          </article>
+          <div class="ff-ow-slide${i === 0 ? ' is-active' : ''}" data-slide="${i}">
+            ${picture(p.photo, p.alt, i < 2)}
+            <div class="ff-ow-scrim" aria-hidden="true"></div>
+          </div>
         `).join('')}
       </div>
+
+      <div class="ff-ow-overlay">
+        <div class="ff-ow-top">
+          <h2 class="ff-ow-heading">Our <em>Work</em></h2>
+          <div class="ff-ow-right-group">
+            <a class="line ff-ow-all-link" href="/work">View all work ${arrow}</a>
+            <div class="ff-ow-nav" id="ff-ow-nav" role="list">
+              ${workShowcase.map((p, i) => `
+                <button type="button" class="ff-ow-nav-item${i === 0 ? ' is-active' : ''}" data-ow-target="${i}">
+                  <span class="ff-ow-nav-name">${p.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="ff-ow-bot">
+          <div class="ff-ow-info" id="ff-ow-info">
+            <span class="eyebrow ff-ow-cat" id="ff-ow-cat">${workShowcase[0].cat}</span>
+            <p class="ff-ow-desc" id="ff-ow-desc">${workShowcase[0].headline} ${workShowcase[0].desc}</p>
+            <a class="line ff-ow-link" id="ff-ow-link" href="/work/${workShowcase[0].slug}">View project ${arrow}</a>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <section class="panel ff-dc-section" data-theme="light" id="ff-worth-watching">
+    <h2 class="ff-dc-title">Good luck scrolling past this.</h2>
+
+    <div class="ff-dc-windows" id="ff-dc-windows" role="group" aria-label="Featured campaigns">
+      ${worthWatchingFilms.slice(0, 3).map((f, i) => `
+        <button type="button" class="ff-dc-win${i === 0 ? ' is-active' : ''}" data-dc-idx="${i}" aria-label="Select ${f.brand}: ${f.title}">
+          <img src="${f.poster}" alt="${f.brand} — ${f.desc}" style="object-position:${f.focal}" loading="${i === 0 ? 'eager' : 'lazy'}" draggable="false">
+        </button>
+      `).join('')}
+    </div>
+
+    <div class="ff-dc-strip" id="ff-dc-strip" tabindex="0" aria-label="Campaign timeline preview. Drag horizontally to scrub.">
+      <div class="ff-dc-strip-track" id="ff-dc-strip-track">
+        ${Array.from({ length: 12 }, (_, k) => `<div class="ff-dc-frame" style="background-image:url('${worthWatchingFilms[0].poster}');background-position:${(k * 9)}% 30%"></div>`).join('')}
+      </div>
+      <div class="ff-dc-playhead" aria-hidden="true"></div>
+      <span class="ff-dc-time" id="ff-dc-time" aria-hidden="true">00:00</span>
+    </div>
+
+    <div class="ff-dc-bar">
+      <div class="ff-dc-info" id="ff-dc-info">
+        <strong id="ff-dc-brand">${worthWatchingFilms[0].brand}</strong>
+        <p id="ff-dc-desc">${worthWatchingFilms[0].desc}</p>
+      </div>
+      <button type="button" class="line ff-dc-play" id="ff-dc-play">Play Film ▶</button>
+      <div class="ff-dc-right">
+        <div class="ff-dc-filter-wrap">
+          <button type="button" class="line ff-dc-filter-btn" id="ff-dc-filter-btn" aria-expanded="false" aria-controls="ff-dc-menu">Filter</button>
+          <div class="ff-dc-menu" id="ff-dc-menu" hidden>
+            ${['All', 'Creator Campaigns', 'Brand Films', 'Reels', 'AI Commercials'].map((cat, i) => `
+              <button type="button" class="ff-dc-cat${i === 0 ? ' is-active' : ''}" data-dc-cat="${cat}">${cat}</button>
+            `).join('')}
+          </div>
+        </div>
+        <a class="line" href="/work">Explore all films ${arrow}</a>
+      </div>
+    </div>
+    <p class="ff-dc-disclosure">Stock-footage concept demos · Not real client work</p>
   </section>
 
   <section class="panel brands-section" data-theme="light" id="brands-section">
@@ -767,8 +799,9 @@ function tone() {
   scrollPending = false;
   if (!body.classList.contains('inside') || !panels.length) return;
   const isHome = current === '/home';
+  const siteTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'default';
   const section = panels.find(p => p.getBoundingClientRect().bottom > innerHeight * 0.48) || panels.at(-1);
-  const name = isHome ? 'light' : (section.dataset.theme || 'default');
+  const name = isHome ? siteTheme : (section.dataset.theme || siteTheme);
   if (lastTheme === name) return;
   lastTheme = name;
   const p = projects.find(pr => pr.slug === name);
@@ -778,20 +811,36 @@ function tone() {
   ['--paper', '--type', '--secondary', '--accent', '--nav-bg', '--cta-bg', '--cta-ink'].forEach((k, i) => body.style.setProperty(k, theme[i]));
   body.classList.toggle('pale', p ? Boolean(p.pale) : (name === 'light' || name === 'mist'));
 }
-let lastY = 0;
+let lastY = 0, downAccum = 0, upAccum = 0;
 window.addEventListener('scroll', () => {
   if (!scrollPending) { scrollPending = true; requestAnimationFrame(tone); }
   const hdr = $('header');
   if (!hdr) return;
-  if (!body.classList.contains('inside') || body.classList.contains('open')) {
+  if (!body.classList.contains('inside') || body.classList.contains('open') || body.classList.contains('fs-open')) {
     hdr.classList.remove('nav-hidden');
-    lastY = scrollY;
+    lastY = scrollY; downAccum = 0; upAccum = 0;
     return;
   }
-  const y = scrollY;
-  if (y > 80 && y > lastY + 6) hdr.classList.add('nav-hidden');
-  else if (y < lastY - 6 || y <= 80) hdr.classList.remove('nav-hidden');
+  const y = scrollY, dy = y - lastY;
   lastY = y;
+  if (y <= 60) {
+    hdr.classList.remove('nav-hidden');
+    downAccum = 0; upAccum = 0;
+    return;
+  }
+  if (dy > 0) {
+    downAccum += dy; upAccum = 0;
+    if (downAccum >= 70) hdr.classList.add('nav-hidden');
+  } else if (dy < 0) {
+    upAccum += -dy; downAccum = 0;
+    if (upAccum >= 30) hdr.classList.remove('nav-hidden');
+  }
+}, { passive: true });
+window.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' && e.clientY <= 40 && body.classList.contains('inside')) {
+    const hdr = $('header');
+    if (hdr) hdr.classList.remove('nav-hidden');
+  }
 }, { passive: true });
 window.addEventListener('resize', tone);
 
@@ -883,7 +932,7 @@ function render(back = false) {
   });
 
   panels = $$('[data-theme]');
-  if (path === 'home') { setupHeroPreview(); setupOurWork(); setupBrandsShowcase(); setupWhatWeDo(); setupImpact(); setupHomepageRemix(); }
+  if (path === 'home') { setupHeroPreview(); setupOurWork(); setupWorthWatching(); setupBrandsShowcase(); setupWhatWeDo(); setupImpact(); setupHomepageRemix(); }
   if (path === 'contact') setupWizard();
   if (path === 'playground') setupPlayground();
   $('.notes').onclick = () => review(title);
@@ -1041,6 +1090,140 @@ function setupWhatWeDo() {
   });
 }
 
+function setupWorthWatching() {
+  const sec = $('#ff-worth-watching');
+  if (!sec) return;
+  const winWrap = $('#ff-dc-windows'), strip = $('#ff-dc-strip'), track = $('#ff-dc-strip-track');
+  const brandEl = $('#ff-dc-brand'), descEl = $('#ff-dc-desc'), timeEl = $('#ff-dc-time');
+  const playBtn = $('#ff-dc-play'), filterBtn = $('#ff-dc-filter-btn'), menu = $('#ff-dc-menu');
+  if (!winWrap || !strip || !track) return;
+
+  let pool = worthWatchingFilms.slice(0, 3);
+  let active = 0;
+  let hoverTimer = 0;
+
+  const updateInfo = f => {
+    if (brandEl) brandEl.textContent = f.brand;
+    if (descEl) descEl.textContent = f.desc;
+    [...track.children].forEach((fr, k) => {
+      fr.style.backgroundImage = `url('${f.poster}')`;
+      fr.style.backgroundPosition = `${k * 9}% 30%`;
+    });
+    track.style.transform = 'translateX(0px)';
+    if (timeEl) timeEl.textContent = '00:00';
+  };
+
+  const renderWindows = () => {
+    winWrap.innerHTML = pool.map((f, i) => `
+      <button type="button" class="ff-dc-win${i === active ? ' is-active' : ''}" data-dc-idx="${i}" aria-label="Select ${f.brand}: ${f.title}">
+        ${f.previewVideo
+          ? `<video muted loop playsinline preload="metadata" poster="${f.poster}" src="${f.previewVideo}" style="width:100%;height:100%;object-fit:cover;object-position:${f.focal};display:block"></video>`
+          : `<img src="${f.poster}" alt="${f.brand} — ${f.desc}" style="object-position:${f.focal}" draggable="false">`}
+      </button>
+    `).join('');
+    const wins = [...winWrap.querySelectorAll('.ff-dc-win')];
+    const syncPlayback = () => {
+      wins.forEach((w, k) => {
+        const v = w.querySelector('video');
+        if (!v) return;
+        if (k === active && !reduced) v.play().catch(() => {});
+        else v.pause();
+      });
+    };
+    wins.forEach((w, i) => {
+      w.addEventListener('pointerenter', () => {
+        if (matchMedia('(pointer:coarse)').matches) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          active = i;
+          wins.forEach((el, k) => el.classList.toggle('is-active', k === i));
+          updateInfo(pool[i]);
+          syncPlayback();
+        }, 180);
+      });
+      w.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+      w.addEventListener('click', () => {
+        if (active !== i) {
+          active = i;
+          wins.forEach((el, k) => el.classList.toggle('is-active', k === i));
+          updateInfo(pool[i]);
+          syncPlayback();
+        } else {
+          openCinema(pool[i]);
+        }
+      });
+    });
+    if (pool[active]) updateInfo(pool[active]);
+    syncPlayback();
+  };
+
+  const openCinema = f => {
+    if (!f) return;
+    let modal = $('#ff-cinema-modal');
+    if (!modal) {
+      modal = document.createElement('dialog');
+      modal.id = 'ff-cinema-modal';
+      modal.className = 'ff-cinema-modal';
+      modal.setAttribute('aria-label', 'Film viewer');
+      modal.innerHTML = `<button type="button" class="ff-cm-close round" aria-label="Close viewer"><svg><use href="#x"/></svg></button><div class="ff-cm-stage" id="ff-cm-stage"></div><div class="ff-cm-bar"><div class="ff-cm-meta"><strong id="ff-cm-brand"></strong><p id="ff-cm-desc"></p><a class="line" id="ff-cm-link" href="/work" hidden>View campaign ${arrow}</a></div></div>`;
+      document.body.appendChild(modal);
+      modal.querySelector('.ff-cm-close').onclick = () => modal.close();
+    }
+    $('#ff-cm-stage').innerHTML = f.fullVideo
+      ? `<video controls playsinline autoplay src="${f.fullVideo}" poster="${f.poster}" style="aspect-ratio:${f.aspect}"></video>`
+      : `<div class="ff-cm-poster" style="aspect-ratio:${f.aspect}"><img src="${f.poster}" alt="${f.brand} — ${f.desc}" style="object-position:${f.focal}"><span class="ff-cm-note">Preview poster · Full video pending</span></div>`;
+    $('#ff-cm-brand').textContent = f.brand;
+    $('#ff-cm-desc').textContent = f.desc;
+    const linkEl = $('#ff-cm-link');
+    if (f.projectUrl) { linkEl.hidden = false; linkEl.setAttribute('href', f.projectUrl); linkEl.onclick = () => modal.close(); }
+    else linkEl.hidden = true;
+    modal.showModal();
+  };
+
+  if (playBtn) playBtn.onclick = () => openCinema(pool[active]);
+
+  // Filmstrip scrubbing
+  let scrubbing = false, startX = 0, curShift = 0;
+  const setShift = x => {
+    const maxShift = Math.max(1, strip.clientWidth * 0.45);
+    curShift = Math.max(-maxShift, Math.min(maxShift, x));
+    track.style.transform = `translateX(${curShift.toFixed(1)}px)`;
+    const pct = Math.max(0, Math.min(1, 0.5 - curShift / (maxShift * 2)));
+    const activeVid = winWrap.querySelector('.ff-dc-win.is-active video');
+    const dur = (activeVid && Number.isFinite(activeVid.duration) && activeVid.duration > 0) ? activeVid.duration : 45;
+    const targetSec = pct * dur;
+    if (activeVid && Number.isFinite(activeVid.duration)) activeVid.currentTime = targetSec;
+    const secs = Math.round(targetSec);
+    if (timeEl) timeEl.textContent = '00:' + String(secs).padStart(2, '0');
+  };
+  strip.addEventListener('pointerdown', e => { scrubbing = true; startX = e.clientX - curShift; strip.classList.add('is-scrubbing'); });
+  window.addEventListener('pointermove', e => { if (scrubbing) setShift(e.clientX - startX); });
+  window.addEventListener('pointerup', () => { scrubbing = false; strip.classList.remove('is-scrubbing'); });
+
+  // Filter dropdown
+  if (filterBtn && menu) {
+    filterBtn.onclick = () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      filterBtn.setAttribute('aria-expanded', String(open));
+    };
+    menu.querySelectorAll('.ff-dc-cat').forEach(btn => {
+      btn.onclick = () => {
+        const cat = btn.dataset.dcCat;
+        menu.querySelectorAll('.ff-dc-cat').forEach(b => b.classList.toggle('is-active', b === btn));
+        const filtered = cat === 'All' ? worthWatchingFilms.slice(0, 3) : worthWatchingFilms.filter(f => f.category === cat).slice(0, 3);
+        pool = filtered.length ? filtered : worthWatchingFilms.slice(0, 3);
+        active = 0;
+        renderWindows();
+        menu.hidden = true;
+        filterBtn.setAttribute('aria-expanded', 'false');
+      };
+    });
+  }
+
+  renderWindows();
+}
+
 function setupBrandsShowcase() {
   const sec = $('#brands-section');
   if (!sec) return;
@@ -1133,6 +1316,51 @@ function setupHeroPreview() {
   }
 }
 
+function setupThemeAndMenu() {
+  const toggle = $('#theme-toggle');
+  if (toggle && !toggle.dataset.bound) {
+    toggle.dataset.bound = '1';
+    toggle.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      const apply = () => {
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('ff-theme', next); } catch {}
+        lastTheme = '';
+        tone();
+      };
+      if (document.startViewTransition && !reduced) {
+        const r = toggle.getBoundingClientRect();
+        document.documentElement.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
+        document.documentElement.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
+    };
+  }
+
+  const trig = $('#ff-menu-trigger'), fsMenu = $('#ff-fs-menu'), fsImg = $('#ff-fs-img');
+  if (trig && fsMenu && !trig.dataset.bound) {
+    trig.dataset.bound = '1';
+    const setOpen = open => {
+      body.classList.toggle('fs-open', open);
+      trig.setAttribute('aria-expanded', String(open));
+      fsMenu.hidden = !open;
+      fsMenu.setAttribute('aria-hidden', String(!open));
+      if (!open) trig.focus();
+    };
+    trig.onclick = () => setOpen(fsMenu.hidden);
+    fsMenu.querySelectorAll('a[data-preview]').forEach(a => {
+      a.addEventListener('pointerenter', () => { if (fsImg) fsImg.src = a.dataset.preview; });
+      a.addEventListener('click', () => setOpen(false));
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !fsMenu.hidden) setOpen(false);
+    });
+  }
+}
+setupThemeAndMenu();
+
 function setupOurWork() {
   const bi = $('#ff-brand-intro');
   if (bi) {
@@ -1146,93 +1374,48 @@ function setupOurWork() {
     }
   }
 
-  const sec = $('#ff-our-work');
-  if (!sec) return;
-  const items = [...sec.querySelectorAll('.ff-ow-item')];
-  const navItems = [...sec.querySelectorAll('.ff-ow-nav-item')];
-  const marker = $('#ff-ow-marker'), numEl = $('#ff-ow-num');
-  if (!items.length) return;
+  const wrap = $('#ff-our-work');
+  if (!wrap) return;
+  const slides = [...wrap.querySelectorAll('.ff-ow-slide')];
+  const navItems = [...wrap.querySelectorAll('.ff-ow-nav-item')];
+  const catEl = $('#ff-ow-cat'), descEl = $('#ff-ow-desc'), linkEl = $('#ff-ow-link');
+  if (!slides.length) return;
 
   let activeIdx = 0;
-  const moveMarker = idx => {
-    if (!marker || !navItems[idx]) return;
-    const target = navItems[idx];
-    const y = target.offsetTop + (target.offsetHeight - marker.offsetHeight) / 2;
-    marker.style.transform = `translateY(${y.toFixed(1)}px)`;
-  };
-  moveMarker(0);
-
-  const setActive = idx => {
+  const activate = (idx, dir = 1) => {
     if (idx === activeIdx || !workShowcase[idx]) return;
+    const prev = activeIdx;
     activeIdx = idx;
-    items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-    navItems.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-    moveMarker(idx);
-    if (numEl) {
-      numEl.classList.add('is-changing');
-      setTimeout(() => {
-        numEl.textContent = '0' + (idx + 1);
-        numEl.classList.remove('is-changing');
-      }, reduced ? 0 : 150);
-    }
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === idx);
+      s.classList.toggle('is-prev', i === prev);
+      s.dataset.dir = dir > 0 ? 'fwd' : 'rev';
+    });
+    navItems.forEach((n, i) => n.classList.toggle('is-active', i === idx));
+    const p = workShowcase[idx];
+    if (catEl) catEl.textContent = p.cat;
+    if (descEl) descEl.textContent = `${p.headline} ${p.desc}`;
+    if (linkEl) linkEl.setAttribute('href', '/work/' + p.slug);
   };
 
   navItems.forEach((btn, i) => {
     btn.onclick = () => {
-      if (items[i]) items[i].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      const rect = wrap.getBoundingClientRect();
+      const total = wrap.offsetHeight - innerHeight;
+      const targetY = scrollY + rect.top + (total * (i / (workShowcase.length - 1)));
+      window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
     };
   });
 
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) setActive(Number(e.target.dataset.owIdx));
-      }
-    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.01 });
-    items.forEach(el => io.observe(el));
-
-    if (!reduced) {
-      const enterIo = new IntersectionObserver(entries => {
-        for (const e of entries) {
-          if (e.isIntersecting) { e.target.classList.add('in-view'); enterIo.unobserve(e.target); }
-        }
-      }, { threshold: 0.12 });
-      items.forEach(el => enterIo.observe(el));
-    } else {
-      items.forEach(el => el.classList.add('in-view'));
-    }
-  } else {
-    items.forEach(el => el.classList.add('in-view'));
-  }
-
-  if (!matchMedia('(pointer:fine)').matches || reduced) return;
-  let owCursor = $('.ff-ow-cursor');
-  if (!owCursor) {
-    owCursor = document.createElement('div');
-    owCursor.className = 'ff-ow-cursor';
-    owCursor.setAttribute('aria-hidden', 'true');
-    owCursor.textContent = 'View project ↗';
-    document.body.appendChild(owCursor);
-  }
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = false;
-  const tick = () => {
-    cx += (tx - cx) * 0.18;
-    cy += (ty - cy) * 0.18;
-    owCursor.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
-    if (active || Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) raf = requestAnimationFrame(tick);
-    else raf = 0;
+  const onScroll = () => {
+    if (!$('#ff-our-work')) return;
+    const rect = wrap.getBoundingClientRect();
+    const total = Math.max(1, wrap.offsetHeight - innerHeight);
+    const progress = Math.max(0, Math.min(0.999, -rect.top / total));
+    const idx = Math.min(workShowcase.length - 1, Math.floor(progress * workShowcase.length));
+    if (idx !== activeIdx) activate(idx, idx > activeIdx ? 1 : -1);
   };
-  items.forEach(item => {
-    const media = item.querySelector('.ff-ow-media');
-    if (!media) return;
-    media.addEventListener('pointerenter', e => {
-      active = true; tx = cx = e.clientX - 48; ty = cy = e.clientY - 48;
-      owCursor.classList.add('active');
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    media.addEventListener('pointerleave', () => { active = false; owCursor.classList.remove('active'); });
-    media.addEventListener('pointermove', e => { tx = e.clientX - 48; ty = e.clientY - 48; });
-  });
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 render();
