@@ -39,61 +39,59 @@ function home() {
     </div>
   </section>
 
-  <section data-theme="light" class="panel sw-section">
+  <section data-theme="light" class="panel sw-section" id="sw-section">
     <div class="sw-head">
-      <h2 class="sw-title">Selected <em>work.</em></h2>
-      <a class="line sw-all" href="/work">View all work ${arrow}</a>
+      <h2 class="sw-title">Our <em>Work</em><span class="dot">.</span></h2>
     </div>
 
-    <div class="sw-grid">
-      <a class="sw-card sw-offday" href="/work/offday" data-project="offday" data-idx="01 / 04" aria-label="View Offday case study">
-        <div class="sw-media sw-ratio-wide" style="view-transition-name:art-offday">
-          ${picture('fashion', projects[0].alt, true)}
-        </div>
-        <div class="sw-meta">
-          <div><h3>Offday</h3><p>Influencer marketing &nbsp; / &nbsp; Streetwear &nbsp; · &nbsp; Concept sample</p></div>
-          <span class="round">${arrow}</span>
-        </div>
-      </a>
+    <div class="sw-rows">
+      <div class="sw-row sw-row-6040">
+        <a class="sw-card sw-fade" href="/work/offday" data-project="offday" style="--sw-delay:0ms" aria-label="View Offday case study">
+          <div class="sw-media sw-r-1610" style="view-transition-name:art-offday">
+            ${picture('fashion', projects[0].alt, true)}
+          </div>
+          <div class="sw-meta">
+            <h3>Offday</h3>
+            <p>Influencer marketing</p>
+          </div>
+        </a>
 
-      <a class="sw-card sw-sonar" href="/work/sonar" data-project="sonar" data-idx="02 / 04" aria-label="View Sonar case study">
-        <div class="sw-media sw-ratio-port" style="view-transition-name:art-sonar">
-          ${picture('audio', projects[1].alt, true)}
-        </div>
-        <div class="sw-meta">
-          <div><h3>Sonar</h3><p>Films &amp; reels &nbsp; / &nbsp; Audio</p></div>
-          <span class="round">${arrow}</span>
-        </div>
-      </a>
+        <a class="sw-card sw-offset-r sw-fade" href="/work/sonar" data-project="sonar" style="--sw-delay:90ms" aria-label="View Sonar case study">
+          <div class="sw-media sw-r-45" style="view-transition-name:art-sonar">
+            ${picture('audio', projects[1].alt, true)}
+          </div>
+          <div class="sw-meta">
+            <h3>Sonar</h3>
+            <p>Films &amp; reels</p>
+          </div>
+        </a>
+      </div>
 
-      <a class="sw-card sw-tide" href="/work/tide-house" data-project="tide-house" data-idx="03 / 04" aria-label="View Tide House case study">
-        <div class="sw-media sw-ratio-web sw-web-frame" style="view-transition-name:art-tide-house">
-          <div class="sw-browser-bar"><i></i><i></i><i></i><span>tidehouse.example/book</span></div>
-          <div class="sw-browser-body">
+      <div class="sw-row sw-row-4060">
+        <a class="sw-card sw-offset-l sw-fade" href="/work/tide-house" data-project="tide-house" style="--sw-delay:0ms" aria-label="View Tide House case study">
+          <div class="sw-media sw-r-45" style="view-transition-name:art-tide-house">
             ${picture('sea', projects[2].alt, false)}
-            <div class="sw-ui-pill"><span>Check-in: 14–17 Oct</span><strong>Compare 3 sea-view suites →</strong></div>
           </div>
-        </div>
-        <div class="sw-meta">
-          <div><h3>Tide House</h3><p>Websites &amp; apps &nbsp; / &nbsp; Hospitality</p></div>
-          <span class="round">${arrow}</span>
-        </div>
-      </a>
+          <div class="sw-meta">
+            <h3>Tide House</h3>
+            <p>Websites &amp; apps</p>
+          </div>
+        </a>
 
-      <a class="sw-card sw-peel" href="/work/peel" data-project="peel" data-idx="04 / 04" aria-label="View Peel case study">
-        <div class="sw-media sw-ratio-social sw-social-comp" style="view-transition-name:art-peel">
-          ${picture('citrus', projects[3].alt, false)}
-          <div class="sw-social-card" aria-hidden="true">
-            <span class="eyebrow">3:00 PM · Paid Social</span>
-            <strong>Freshly squeezed</strong>
-            <small>18K saves · 3.2× ROAS (sample)</small>
+        <a class="sw-card sw-fade" href="/work/peel" data-project="peel" style="--sw-delay:90ms" aria-label="View Peel case study">
+          <div class="sw-media sw-r-1610" style="view-transition-name:art-peel">
+            ${picture('citrus', projects[3].alt, false)}
           </div>
-        </div>
-        <div class="sw-meta">
-          <div><h3>Peel</h3><p>Social &amp; paid media &nbsp; / &nbsp; Beverages</p></div>
-          <span class="round">${arrow}</span>
-        </div>
-      </a>
+          <div class="sw-meta">
+            <h3>Peel</h3>
+            <p>Social &amp; paid media</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="sw-foot">
+      <a class="line sw-all" href="/work">Explore all work ${arrow}</a>
     </div>
   </section>
 
@@ -1069,19 +1067,21 @@ function setupLivingGallery() {
     });
   }
 
-  const idxEl = $('#sw-index');
   const cards = $$('.sw-card');
   if (!cards.length) return;
 
-  if (idxEl && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting && entry.target.dataset.idx) {
-          idxEl.textContent = entry.target.dataset.idx;
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.45 });
+    }, { threshold: 0.15 });
     cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add('in-view'));
   }
 
   if (!matchMedia('(pointer:fine)').matches || reduced) return;
@@ -1090,17 +1090,38 @@ function setupLivingGallery() {
     cursor = document.createElement('div');
     cursor.className = 'sw-cursor';
     cursor.setAttribute('aria-hidden', 'true');
-    cursor.textContent = 'View ↗';
+    cursor.textContent = 'View Project';
     document.body.appendChild(cursor);
   }
+
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, active = false;
+  const tick = () => {
+    cx += (tx - cx) * 0.18;
+    cy += (ty - cy) * 0.18;
+    cursor.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px)`;
+    if (active || Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+      raf = requestAnimationFrame(tick);
+    } else {
+      raf = 0;
+    }
+  };
+
   cards.forEach(c => {
-    c.addEventListener('pointerenter', () => {
+    const media = c.querySelector('.sw-media') || c;
+    media.addEventListener('pointerenter', e => {
+      active = true;
+      tx = cx = e.clientX - 46;
+      ty = cy = e.clientY - 46;
       cursor.classList.add('active');
-      if (idxEl && c.dataset.idx) idxEl.textContent = c.dataset.idx;
+      if (!raf) raf = requestAnimationFrame(tick);
     });
-    c.addEventListener('pointerleave', () => cursor.classList.remove('active'));
-    c.addEventListener('pointermove', e => {
-      cursor.style.transform = `translate(${e.clientX + 14}px, ${e.clientY - 14}px)`;
+    media.addEventListener('pointerleave', () => {
+      active = false;
+      cursor.classList.remove('active');
+    });
+    media.addEventListener('pointermove', e => {
+      tx = e.clientX - 46;
+      ty = e.clientY - 46;
     });
   });
 }
